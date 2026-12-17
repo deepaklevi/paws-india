@@ -1,0 +1,588 @@
+
+/* =========================================
+   1. GLOBAL STYLING
+   ========================================= */
+
+/* Include padding and border in element dimensions */
+* {
+    box-sizing: border-box;
+}
+
+/* Enable smooth scrolling */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* Set default background, text color and font */
+body {
+    margin: 0;
+    background: #faf7f4;
+    color: #1e293b;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+
+/* =========================================
+   2. NAVIGATION BAR
+   ========================================= */
+
+/* Keep navigation visible while scrolling */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #fffffff2;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #fed7aa;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Website brand name and logo */
+.brand {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ea580c;
+    text-decoration: none;
+}
+
+/* Secondary text color */
+.brand span,
+.muted {
+    color: #94a3b8;
+}
+
+/* Navigation links container */
+.links {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Individual navigation links */
+.links a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   3. BUTTON STYLING
+   ========================================= */
+
+/* Default style for all buttons */
+button {
+    background: #ea580c;
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Darken button when the cursor moves over it */
+button:hover {
+    filter: brightness(0.94);
+}
+
+/* Style inactive or disabled buttons */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   4. HERO SECTION
+   ========================================= */
+
+/* Main welcome section with orange gradient */
+header {
+    background: linear-gradient(
+        135deg,
+        #ea580c,
+        #c2410c 60%,
+        #9a3412
+    );
+    padding: 56px 24px 90px;
+    text-align: center;
+    color: #fed7aa;
+}
+
+/* Main website heading with responsive font size */
+h1 {
+    color: white;
+    font-size: clamp(24px, 5vw, 42px);
+    margin: 0;
+    font-weight: 900;
+}
+
+/* Small introductory text above the heading */
+.eyebrow {
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   5. SEARCH AND LOCATION FILTERS
+   ========================================= */
+
+/* Container for dog search and location filters */
+.filters {
+    max-width: 880px;
+    margin: 32px auto 0;
+    background: white;
+    border-radius: 20px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(160px, 1fr)
+    );
+    gap: 12px;
+    box-shadow: 0 24px 60px #0003;
+}
+
+
+/* =========================================
+   6. INPUT FIELDS AND FORM ELEMENTS
+   ========================================= */
+
+/* Common styling for input fields and dropdowns */
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+/* Highlight the currently selected input field */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #fb923c;
+}
+
+/* Description and other multiline input fields */
+textarea {
+    height: 72px;
+    resize: vertical;
+}
+
+/* Form field labels */
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Maintain normal text formatting inside fields */
+label input,
+label select,
+label textarea {
+    margin-top: 7px;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+
+/* =========================================
+   7. MAIN CONTENT AND SECTION LAYOUT
+   ========================================= */
+
+/* Main website content container */
+main {
+    max-width: 1200px;
+    margin: -44px auto 0;
+    padding: 0 24px 60px;
+    position: relative;
+}
+
+/* Maintain spacing between different sections */
+section {
+    margin-bottom: 48px;
+}
+
+/* Common section heading style */
+h2 {
+    margin: 0 0 10px;
+    font-weight: 900;
+}
+
+/* Reusable white content panel */
+.panel {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    border: 1px solid #ffedd5;
+    box-shadow: 0 4px 24px #ea580c12;
+}
+
+/* Notification and important information box */
+.notice {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 14px;
+    padding: 12px 18px;
+    margin-bottom: 24px;
+    color: #92400e;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   8. DOG REGISTRATION FORM
+   ========================================= */
+
+/* Dog registration section heading */
+#register h2 {
+    font-size: 20px;
+}
+
+/* Responsive grid layout for registration fields */
+.formgrid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 22px;
+}
+
+/* Arrange individual form groups vertically */
+.formgrid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Display a preview of the uploaded dog photo */
+#preview {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Arrange vaccination checkboxes and labels */
+#vaccines label {
+    display: inline-flex;
+    align-items: center;
+    margin: 4px;
+    gap: 4px;
+    text-transform: none;
+}
+
+/* Prevent checkboxes from taking full width */
+#vaccines input {
+    width: auto;
+    margin: 0;
+}
+
+
+/* =========================================
+   9. FIND NEARBY DOGS SECTION
+   ========================================= */
+
+/* Container for the nearby dog search feature */
+.near {
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #fff7ed,
+        #ffedd5
+    );
+    border-color: #fed7aa;
+    margin-bottom: 24px;
+}
+
+/* Location pin icon */
+.pin {
+    font-size: 40px;
+}
+
+/* Nearby adoption section description */
+.near p {
+    color: #78716c;
+}
+
+
+/* =========================================
+   10. DOG ADOPTION CARDS
+   ========================================= */
+
+/* Responsive grid for available dogs */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(240px, 1fr)
+    );
+    gap: 22px;
+}
+
+/* Individual dog adoption card */
+.dog {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #f1e4d8;
+    box-shadow: 0 2px 10px #0001;
+    transition: transform 0.22s;
+    position: relative;
+}
+
+/* Lift the card when the user hovers over it */
+.dog:hover {
+    transform: translateY(-5px);
+}
+
+/* Dog photograph displayed on each card */
+.dog img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+    background: #ffedd5;
+}
+
+/* Content area containing dog information */
+.dogbody {
+    padding: 16px 18px 18px;
+}
+
+/* Dog name */
+.dog h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* Dog information and description */
+.dog p {
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+/* Highlight the breed name */
+.breed {
+    color: #ea580c;
+    font-weight: 700;
+}
+
+/* Align headings and supporting information */
+.sectionhead,
+.doghead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =========================================
+   11. DOG INFORMATION AND STATUS BADGES
+   ========================================= */
+
+/* Display additional information as small badges */
+.tag {
+    display: inline-block;
+    border-radius: 999px;
+    background: #fff7ed;
+    color: #ea580c;
+    border: 1px solid #fed7aa;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Green text indicating vaccination status */
+.vaccinated {
+    color: #15803d;
+}
+
+/* Differentiate sample listings from actual ones */
+.sample {
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+
+/* =========================================
+   12. CONTACT AND ADOPTION BUTTON
+   ========================================= */
+
+/* Green contact button for contacting dog owners */
+.contact {
+    display: block;
+    text-align: center;
+    background: #16a34a;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   13. EMPTY SEARCH RESULTS
+   ========================================= */
+
+/* Display a message when no dogs are found */
+.empty {
+    padding: 40px;
+    text-align: center;
+    color: #64748b;
+    grid-column: 1 / -1;
+    border: 1px dashed #ddd;
+    border-radius: 20px;
+}
+
+
+/* =========================================
+   14. PAGINATION AND TABS
+   ========================================= */
+
+/* Arrange page navigation and tab buttons */
+.pages,
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================
+   15. LOGIN AND REGISTRATION POPUP
+   ========================================= */
+
+/* Style popup dialog boxes */
+dialog {
+    border: 1px solid #fed7aa;
+    border-radius: 20px;
+    padding: 28px;
+    width: min(92vw, 460px);
+    color: #1e293b;
+}
+
+/* Darken the background when a popup is open */
+dialog::backdrop {
+    background: #0008;
+}
+
+/* Arrange fields inside login or signup forms */
+dialog form {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+/* Popup close button */
+.close {
+    float: right;
+    background: #64748b;
+    padding: 4px 12px;
+}
+
+
+/* =========================================
+   16. MY LISTINGS SECTION
+   ========================================= */
+
+/* Display dogs registered by the logged-in user */
+.listing {
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+
+/* =========================================
+   17. WEBSITE FOOTER
+   ========================================= */
+
+/* Footer containing website information */
+footer {
+    text-align: center;
+    background: #1e293b;
+    color: #94a3b8;
+    padding: 28px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   18. UTILITY STYLING
+   ========================================= */
+
+/* Hide elements that contain the hidden attribute */
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   19. RESPONSIVE DESIGN FOR MOBILE DEVICES
+   ========================================= */
+
+/* Apply these styles on screens up to 600px wide */
+@media (max-width: 600px) {
+
+    /* Reduce main content spacing */
+    main {
+        padding: 0 14px 30px;
+    }
+
+    /* Reduce panel padding on small screens */
+    .panel {
+        padding: 20px;
+    }
+
+    /* Make the navigation bar more compact */
+    nav {
+        padding: 12px;
+    }
+
+    /* Reduce spacing between navigation links */
+    .links {
+        gap: 8px;
+    }
+
+    /* Reduce hero section top spacing */
+    header {
+        padding-top: 35px;
+    }
+}
+
+/* =========================================
+   END OF PAWS INDIA STYLESHEET
+   ========================================= */

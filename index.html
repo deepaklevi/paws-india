@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PawsIndia – Adopt a Dog</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation bar at the top of the website -->
+    <nav>
+
+        <!-- Website logo -->
+        <a class="brand" href="#">
+            PAWS<span>INDIA</span> 🐾
+        </a>
+
+        <!-- Links to different sections of the website -->
+        <div class="links">
+
+            <a href="#adopt">Adopt</a>
+
+            <a href="#nearme">Near Me</a>
+
+            <a href="#register">Register Pet</a>
+
+            <!-- User name will appear here after login -->
+            <span id="account"></span>
+
+            <!-- Button for login and registration -->
+            <button id="authButton">
+                Login / Register
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main heading of my website -->
+    <header>
+
+        <p class="eyebrow">
+            India's Adoption Community
+        </p>
+
+        <h1>Find Your Furry Soulmate</h1>
+
+        <p>
+            Every dog deserves a loving home across all 28 states
+        </p>
+
+
+        <!-- Search bar and location filters -->
+        <div class="filters">
+
+            <!-- Users can search dogs by their name or breed -->
+            <input
+                id="search"
+                placeholder="🔍 Search breed or name..."
+                aria-label="Search breed or name"
+            >
+
+            <!-- These dropdowns will get their options from JavaScript -->
+
+            <select
+                id="filterState"
+                aria-label="State">
+            </select>
+
+            <select
+                id="filterDistrict"
+                aria-label="District">
+            </select>
+
+            <select
+                id="filterCity"
+                aria-label="City">
+            </select>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main part of the website -->
+    <main>
+
+        <!-- A message to tell users that this is a demo website -->
+        <div class="notice">
+
+            ⚠️ <strong>Local demo:</strong>
+
+            Sample dogs and new listings are stored in
+            this browser only. Sample contact numbers
+            are disabled.
+
+        </div>
+
+
+        <!-- Form for people who want to give their dog for adoption -->
+        <section id="register" class="panel">
+
+            <h2>➕ Register a Dog for Adoption</h2>
+
+            <!-- User needs to login before adding a dog -->
+            <p id="formHint" class="muted">
+                Log in to list a dog.
+            </p>
+
+            <form id="petForm" class="formgrid">
+
+                <!-- First column contains basic details of the dog -->
+                <div>
+
+                    <label>
+                        Dog Name
+
+                        <input
+                            name="name"
+                            placeholder="e.g. Tommy"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Breed
+
+                        <input
+                            name="breed"
+                            placeholder="e.g. Indie, Beagle, Lab"
+                            required
+                        >
+                    </label>
+
+                    <!-- Owner can write about the dog's age, health and behaviour -->
+                    <label>
+                        Description
+
+                        <textarea
+                            name="description"
+                            placeholder="Age, temperament, health notes..."
+                        ></textarea>
+
+                    </label>
+
+
+                    <!-- To know if the dog is vaccinated or not -->
+                    <label>
+
+                        Vaccination Status
+
+                        <select name="vaccinated" required>
+
+                            <option value="">
+                                -- Select --
+                            </option>
+
+                            <option value="fully">
+                                ✔ Fully Vaccinated
+                            </option>
+
+                            <option value="partially">
+                                ◑ Partially Vaccinated
+                            </option>
+
+                            <option value="none">
+                                ✗ Not Vaccinated
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <!-- Vaccine options will appear here if needed -->
+                    <div id="vaccines" hidden></div>
+
+                </div>
+
+
+                <!-- Second column is for the location of the dog -->
+                <div>
+
+                    <label>
+
+                        State
+
+                        <select
+                            name="state"
+                            id="petState"
+                            required>
+                        </select>
+
+                    </label>
+
+                    <!-- District options depend on the selected state -->
+                    <label>
+
+                        District
+
+                        <select
+                            name="district"
+                            id="petDistrict"
+                            required>
+                        </select>
+
+                    </label>
+
+                    <!-- City options depend on the selected district -->
+                    <label>
+
+                        City / Area
+
+                        <select
+                            name="city"
+                            id="petCity"
+                            required>
+                        </select>
+
+                    </label>
+
+                </div>
+
+
+                <!-- Third column contains contact details and photo -->
+                <div>
+
+                    <!-- Phone number should contain 10 digits only -->
+                    <label>
+
+                        WhatsApp / Phone
+
+                        <input
+                            name="phone"
+                            type="tel"
+                            pattern="[0-9]{10}"
+                            placeholder="10-digit number"
+                            required
+                        >
+
+                    </label>
+
+
+                    <!-- Owner can also upload a photo of the dog -->
+                    <label>
+
+                        Dog Photo (optional)
+
+                        <input
+                            name="photo"
+                            type="file"
+                            accept="image/*"
+                        >
+
+                    </label>
+
+
+                    <!-- Show the photo after it is uploaded -->
+                    <img
+                        id="preview"
+                        alt="Photo preview"
+                        hidden
+                    >
+
+
+                    <!-- Button to add the dog for adoption -->
+                    <button type="submit">
+                        🐾 List for Adoption
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- Success or error message will appear here -->
+            <p id="formMessage" role="status"></p>
+
+        </section>
+
+
+        <!-- Section to find dogs near the user's location -->
+        <section id="nearme">
+
+            <div class="near panel">
+
+                <div class="pin">📍</div>
+
+                <h2>Find Dogs Near You</h2>
+
+                <p>
+                    Share your location to discover the
+                    closest adoptable dogs.
+                </p>
+
+
+                <!-- This button asks for the user's location -->
+                <button id="locate">
+                    📍 Use My Location
+                </button>
+
+                <!-- Show a message while finding the location -->
+                <p id="locationMessage" role="status"></p>
+
+            </div>
+
+
+            <!-- Nearby dogs will be shown here using JavaScript -->
+            <div id="nearDogs" class="cards"></div>
+
+        </section>
+
+
+        <!-- Section where all available dogs will be displayed -->
+        <section id="adopt">
+
+            <div class="sectionhead">
+
+                <h2>🏠 Adoption Center</h2>
+
+                <!-- To show the total number of available dogs -->
+                <span id="count" class="muted"></span>
+
+            </div>
+
+
+            <!-- Dog cards will be added here from JavaScript -->
+            <div id="dogs" class="cards"></div>
+
+
+            <!-- Page buttons if there are too many dogs -->
+            <div id="pages" class="pages"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Bottom part of the website -->
+    <footer>
+
+        🐾
+
+        <br>
+
+        <strong>
+            PawsIndia — Rescuing &amp; Rehoming since 2024
+        </strong>
+
+        <br>
+
+        Every dog deserves a loving home.
+
+    </footer>
+
+
+    <!-- Login and registration popup -->
+    <dialog id="authDialog">
+
+        <!-- Button to close the popup -->
+        <button
+            class="close"
+            data-close="authDialog"
+            aria-label="Close">
+
+            ×
+
+        </button>
+
+        <h2>Welcome to PawsIndia 🐾</h2>
+
+
+        <!-- User can switch between login and registration -->
+        <div class="tabs">
+
+            <button id="loginTab">
+                Login
+            </button>
+
+            <button id="registerTab">
+                Register
+            </button>
+
+        </div>
+
+
+        <!-- Form for login and creating a new account -->
+        <form id="authForm">
+
+            <!-- Name is only required when creating a new account -->
+            <label id="nameField" hidden>
+
+                Name
+
+                <input
+                    name="name"
+                    autocomplete="name"
+                >
+
+            </label>
+
+
+            <!-- User enters their email here -->
+            <label>
+
+                Email
+
+                <input
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                >
+
+            </label>
+
+
+            <!-- Password must have at least 6 characters -->
+            <label>
+
+                Password
+
+                <input
+                    name="password"
+                    type="password"
+                    minlength="6"
+                    required
+                >
+
+            </label>
+
+
+            <!-- Submit button for login or registration -->
+            <button id="authSubmit">
+                Login
+            </button>
+
+
+            <!-- Login errors or other messages will appear here -->
+            <p id="authMessage" role="status"></p>
+
+        </form>
+
+
+        <!-- Asking users not to use their real passwords in this demo -->
+        <small>
+            Demo account only. Do not reuse a real password.
+        </small>
+
+    </dialog>
+
+
+    <!-- Popup to show dogs added by the logged-in user -->
+    <dialog id="myDialog">
+
+        <button
+            class="close"
+            data-close="myDialog">
+
+            ×
+
+        </button>
+
+        <h2>My Listings</h2>
+
+        <!-- All dogs registered by the user will appear here -->
+        <div id="myDogs"></div>
+
+    </dialog>
+
+</body>
+
+</html>
